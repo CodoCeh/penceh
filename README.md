@@ -33,45 +33,47 @@
 
 Ограничения Linux: нужна glibc 2.39 или новее (Ubuntu 24.04, Debian 13); на Wayland нет рамки режима «весь экран».
 
-## Скачать
+## Установка
 
-Последняя версия: [Releases](https://github.com/CodoCeh/penceh/releases/latest). Контрольные суммы лежат рядом, в `SHA256SUMS.txt`.
+Одна команда. Она скачивает последнюю версию, сверяет контрольную сумму и сразу открывает список ваших агентов.
 
-**macOS (Apple Silicon)** — `penceh-macos-arm64.zip`:
-
-```
-unzip penceh-macos-arm64.zip -d ~/Applications
-xattr -dr com.apple.quarantine ~/Applications/PenCeh.app
-mkdir -p ~/.local/bin && ln -sf ~/Applications/PenCeh.app/Contents/MacOS/penceh ~/.local/bin/penceh
-~/.local/bin/penceh permissions grant
-```
-
-Вторая команда снимает блокировку macOS на программу из интернета. Последняя открывает настройки: включите PenCeh в «Универсальный доступ» и «Запись экрана и системного звука».
-
-**Windows 10 и новее (x64)** — `penceh-windows-x64.zip`: распакуйте, запускайте `penceh.exe`. Windows может показать предупреждение SmartScreen («Подробнее» → «Выполнить в любом случае»): программа пока без цифровой подписи.
-
-**Linux (x64, glibc 2.39 и новее)** — `penceh-linux-x64.tar.gz`:
+**macOS (Apple Silicon) и Linux (x64, glibc 2.39 и новее)** — в терминале:
 
 ```
-tar xzf penceh-linux-x64.tar.gz
-install -m 755 penceh ~/.local/bin/penceh
+curl -fsSL https://raw.githubusercontent.com/CodoCeh/penceh/main/install.sh | sh
 ```
 
-## Подключение
+На macOS после этого включите PenCeh в «Универсальный доступ» и «Запись экрана и системного звука»: установщик сам откроет запрос.
 
-Подходит любой агент, который умеет MCP по stdio: Claude Code, Codex, Grok, opencode, Cursor, Antigravity. Команда запуска сервера:
-
-```
-penceh mcp
-```
-
-Например, для Claude Code:
+**Windows 10 и новее (x64)** — в PowerShell, права администратора не нужны:
 
 ```
-claude mcp add -s user penceh -- ~/.local/bin/penceh mcp
+irm https://raw.githubusercontent.com/CodoCeh/penceh/main/install.ps1 | iex
 ```
 
-Проверка: `penceh --version`.
+Архивы для ручной установки лежат в [Releases](https://github.com/CodoCeh/penceh/releases/latest), контрольные суммы — в `SHA256SUMS.txt`.
+
+## Подключение к агентам
+
+```
+penceh agents
+```
+
+Откроется список найденных агентов: пробел включает и выключает PenCeh, Enter применяет.
+
+```
+Где включить PenCeh? Пробел переключает, Enter применяет, Esc отменяет:
+> [x] Claude Code
+  [x] Codex
+  [ ] Cursor
+  [x] opencode
+```
+
+Поддерживаются Claude Code, Codex, Cursor, opencode, Grok и Antigravity. Меняется только запись `penceh`, остальные настройки агента остаются как были; копия исходного файла сохраняется рядом (`.penceh-bak`). После изменения перезапустите агента.
+
+Без меню: `penceh agents list`, `penceh agents on all`, `penceh agents off cursor`.
+
+Любой другой агент с MCP по stdio подключается командой запуска `penceh mcp`.
 
 ## Проверено
 
